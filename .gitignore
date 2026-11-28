@@ -1,0 +1,19 @@
+# Installer backups are local deployment artifacts.
+.backups/
+
+# Local development and diagnostic artifacts.
+.claude/
+.playwright-mcp/
+.spec-workflow/
+AGENTS.md
+CLAUDE.md
+findings.md
+progress.md
+scripts/*
+!scripts/validate.ps1
+test/
+
+# Common editor and operating-system noise.
+.DS_Store
+Thumbs.db
+*.tmp
