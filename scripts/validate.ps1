@@ -82,6 +82,14 @@ if (Test-Path -LiteralPath $themePath -PathType Leaf) {
             Add-ValidationError "theme.css braces are unbalanced: $openingBraces opening and $closingBraces closing."
         }
 
+        if ($cssWithoutComments -match '(?i)!important\b') {
+            Add-ValidationError "theme.css contains '!important'; use selector specificity or CSS variables instead."
+        }
+
+        if ($cssWithoutComments -match '(?i):has\s*\(') {
+            Add-ValidationError "theme.css contains ':has()'; avoid ':has()' to prevent Obsidian CSS lint warnings and selector invalidation overhead."
+        }
+
         if ($css -match '(?im)^\s*@import\b') {
             Add-ValidationError "theme.css contains a forbidden @import rule."
         }
