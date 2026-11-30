@@ -33,14 +33,14 @@ To update manually, replace both files with those from a newer release.
 
 ### Customization
 
-Set the **accent color** and your preferred **interface, text, and monospace fonts** in Obsidian’s **Settings → Appearance**. Fonts chosen there take priority over both the theme defaults and Style Settings font options.
+Set the **accent color**, **font size**, and your preferred **interface, text, and monospace fonts** in Obsidian’s **Settings → Appearance**. Fonts chosen there take priority over both the theme defaults and Style Settings font options.
 
 For additional controls, install the optional [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin and open its **Margin** section (note: Style Settings group and option labels are currently in Chinese). The theme also works without plugins.
 
 | Section | Available controls |
 | --- | --- |
-| Colors (`颜色`) | Light-mode and dark-mode background colors |
-| Typography (`排版`) | Text size, line height, reading width, and default interface, text, and code font stacks |
+| Colors (`颜色`) | Primary background color for light and dark modes (secondary and hover surfaces adapt automatically) |
+| Typography (`排版`) | Line height, reading width (when “Readable line length” is enabled), and default interface, text, and code font stacks |
 | Appearance (`外观与密度`) | Global and code-block corner radii, comfortable or compact sidebars, table stripes, and optional H2 accent bar |
 | Chat panel (`Claudian`) | Dedicated font size for Claudian, or an option to follow the editor’s current font size |
 
@@ -97,14 +97,14 @@ Margin 是一套受 Claude 启发的 Obsidian 主题，适合长篇阅读、学�
 
 ### 自定义
 
-可在 Obsidian 的 **设置 → 外观** 中调整**强调色**，以及**界面字体、正文字体和等宽字体**。这里选择的字体同时优先于主题默认字体与 Style Settings 中的字体选项。
+可在 Obsidian 的 **设置 → 外观** 中调整**强调色**、**字体大小**，以及**界面字体、正文字体和等宽字体**。这里选择的字体同时优先于主题默认字体与 Style Settings 中的字体选项。
 
 需要更多细节控制时，可安装可选插件 [Style Settings](https://github.com/mgmeyers/obsidian-style-settings)，打开其中的 **Margin** 分组。主题本身不依赖任何插件。
 
 | 分组 | 可调整内容 |
 | --- | --- |
-| 颜色 | 浅色与深色模式的主背景颜色 |
-| 排版 | 正文字号、行高、阅读宽度，以及默认界面、正文和代码字体列表 |
+| 颜色 | 当前外观模式的主背景颜色（侧边栏与悬停表面自动联动） |
+| 排版 | 正文行高、阅读宽度（需开启“缩减栏宽”），以及默认界面、正文和代码字体列表 |
 | 外观与密度 | 全局与代码块圆角、舒适或紧凑侧边栏、表格隔行背景、H2 左侧装饰线 |
 | Claudian | 聊天面板独立字号，或跟随编辑器当前字号 |
 

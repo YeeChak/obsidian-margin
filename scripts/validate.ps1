@@ -147,7 +147,7 @@ if (Test-Path -LiteralPath $themePath -PathType Leaf) {
 
         $selectionColors = ([regex]::Matches(
             $css,
-            '(?i)--eone-selection\s*:\s*color-mix\(\s*in\s+srgb\s*,\s*var\(\s*--interactive-accent\s*\)\s+\d+(?:\.\d+)?%\s*,\s*transparent\s*\)\s*;'
+            '(?i)--margin-selection\s*:\s*color-mix\(\s*in\s+srgb\s*,\s*var\(\s*--interactive-accent\s*\)\s+\d+(?:\.\d+)?%\s*,\s*transparent\s*\)\s*;'
         )).Count
         if ($selectionColors -ne 2) {
             Add-ValidationError "theme.css must define visible light and dark selection colors from --interactive-accent."

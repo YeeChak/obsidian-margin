@@ -5,74 +5,66 @@
 name: Margin
 id: margin
 settings:
-  - id: eone-colors-heading
+  - id: margin-colors-heading
     title: 颜色
     type: heading
     level: 2
     collapsed: false
-  - id: eone-light-bg-warmth
-    title: 浅色背景色
-    description: 调整浅色模式的主背景颜色。
-    type: variable-color
+  - id: margin-bg-primary
+    title: 主背景色
+    description: 调整当前模式（浅色 / 深色）的主背景色，侧边栏与悬停表面会自动联动。
+    type: variable-themed-color
     format: hex
-    default: '#fcfcfb'
-  - id: eone-dark-bg-brightness
-    title: 深色背景色
-    description: 调整深色模式的主背景颜色。
-    type: variable-color
-    format: hex
-    default: '#20201f'
-  - id: eone-typography-heading
+    opacity: false
+    default-light: '#fcfcfb'
+    default-dark: '#20201f'
+  - id: margin-typography-heading
     title: 排版
     type: heading
     level: 2
     collapsed: false
-  - id: eone-font-text-size
-    title: 正文字号
-    type: variable-number-slider
-    default: 16
-    min: 13
-    max: 22
-    step: 1
-    format: px
-  - id: eone-line-height
+  - id: margin-line-height
     title: 正文行高
     type: variable-number-slider
     default: 1.7
     min: 1.4
     max: 2
     step: 0.05
-  - id: eone-reading-width
+  - id: margin-reading-width
     title: 阅读宽度
+    description: 仅在 Obsidian「设置 → 编辑器 → 缩减栏宽」开启时生效。
     type: variable-number-slider
     default: 850
     min: 600
     max: 1200
     step: 10
     format: px
-  - id: eone-font-interface
+  - id: margin-font-interface
     title: 界面字体
+    description: 仅在 Obsidian「设置 → 外观」未单独指定界面字体时生效。
     type: variable-text
     default: '"Inter Variable", "Inter", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif'
-  - id: eone-font-text
+  - id: margin-font-text
     title: 正文字体
+    description: 仅在 Obsidian「设置 → 外观」未单独指定正文字体时生效。
     type: variable-text
     default: '"Inter Variable", "Inter", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif'
-  - id: eone-font-monospace
+  - id: margin-font-monospace
     title: 代码字体
+    description: 仅在 Obsidian「设置 → 外观」未单独指定等宽字体时生效。
     type: variable-text
     default: '"Cascadia Code", "Cascadia Mono", "JetBrains Mono", Consolas, monospace'
-  - id: eone-claudian-heading
+  - id: margin-claudian-heading
     title: Claudian
     type: heading
     level: 3
     collapsed: false
-  - id: eone-claudian-follow-editor-font-size
+  - id: margin-claudian-follow-editor-font-size
     title: 跟随编辑器字号
     description: 开启后，Claudian 使用 Obsidian 当前编辑器字号；关闭后使用下方的独立字号。
     type: class-toggle
     default: false
-  - id: eone-claudian-font-size
+  - id: margin-claudian-font-size
     title: 聊天字号
     description: 调整 Claudian 聊天字号；仅在关闭“跟随编辑器字号”时生效。
     type: variable-number-slider
@@ -81,12 +73,12 @@ settings:
     max: 26
     step: 1
     format: px
-  - id: eone-shape-heading
+  - id: margin-shape-heading
     title: 外观与密度
     type: heading
     level: 2
     collapsed: false
-  - id: eone-radius
+  - id: margin-radius
     title: 全局圆角
     type: variable-number-slider
     default: 6
@@ -94,7 +86,7 @@ settings:
     max: 16
     step: 1
     format: px
-  - id: eone-code-radius
+  - id: margin-code-radius
     title: 代码块圆角
     type: variable-number-slider
     default: 7
@@ -102,22 +94,22 @@ settings:
     max: 16
     step: 1
     format: px
-  - id: eone-enable-h2-decoration
+  - id: margin-enable-h2-decoration
     title: 显示 H2 装饰
     description: 可选显示章节标题左侧的细线，颜色跟随 Obsidian 强调色。
     type: class-toggle
     default: false
-  - id: eone-sidebar-density
+  - id: margin-sidebar-density
     title: 侧边栏密度
     type: class-select
     allowEmpty: false
-    default: eone-sidebar-comfortable
+    default: margin-sidebar-comfortable
     options:
       - label: 舒适
-        value: eone-sidebar-comfortable
+        value: margin-sidebar-comfortable
       - label: 紧凑
-        value: eone-sidebar-compact
-  - id: eone-enable-table-stripes
+        value: margin-sidebar-compact
+  - id: margin-enable-table-stripes
     title: 显示表格隔行背景
     description: 在阅读视图和编辑视图中开启轻微斑马纹。
     type: class-toggle
@@ -127,54 +119,83 @@ settings:
 /* 2. Shared design tokens */
 
 body {
-  --eone-light-bg-warmth: #fcfcfb;
-  --eone-dark-bg-brightness: #20201f;
-  --eone-font-interface: "Inter Variable", "Inter", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
-  --eone-font-text: "Inter Variable", "Inter", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
-  --eone-font-monospace: "Cascadia Code", "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
-  --eone-font-text-size: 16px;
-  --eone-claudian-font-size: 18px;
-  --eone-line-height: 1.7;
-  --eone-reading-width: 850px;
-  --eone-radius: 6px;
-  --eone-code-radius: 7px;
-  --eone-inline-code-padding-block: 0.04em;
-  --eone-inline-code-padding-inline: 0.2em;
-  --eone-inline-code-gap: 0.12em;
-  --eone-inline-code-border: var(--eone-code-block-border);
-  --eone-hover-radius: 8px;
-  --eone-ease-standard: cubic-bezier(0.2, 0.72, 0.24, 1);
-  --eone-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --eone-transition-fast: 100ms var(--eone-ease-standard);
-  --eone-transition-medium: 140ms var(--eone-ease-out);
-  --eone-sidebar-item-height: 30px;
-  --eone-paragraph-spacing: 1em;
-  --eone-tag-callout-gap: 0.65em;
-  --eone-stacked-heading-gap: 0.3em;
-  --eone-quote-line-cap: 0.28em;
-  --eone-settings-nav-width: 252px;
-  --eone-settings-row-padding: 17px;
+  --margin-font-interface: "Inter Variable", "Inter", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --margin-font-text: "Inter Variable", "Inter", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --margin-font-monospace: "Cascadia Code", "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+  --margin-claudian-font-size: 18px;
+  --margin-line-height: 1.7;
+  --margin-reading-width: 850px;
+  --margin-radius: 6px;
+  --margin-code-radius: 7px;
+  --margin-inline-code-padding-block: 0.04em;
+  --margin-inline-code-padding-inline: 0.2em;
+  --margin-inline-code-gap: 0.12em;
+  --margin-inline-code-border: var(--margin-code-block-border);
+  --margin-hover-radius: calc(var(--margin-radius) * 1.33);
+  --margin-radius-control: calc(var(--margin-radius) * 1.5);
+  --margin-radius-picker: calc(var(--margin-radius) * 2);
+  --margin-ease-standard: cubic-bezier(0.2, 0.72, 0.24, 1);
+  --margin-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --margin-transition-fast: 100ms var(--margin-ease-standard);
+  --margin-transition-medium: 140ms var(--margin-ease-out);
+  --margin-sidebar-item-height: 30px;
+  --margin-paragraph-spacing: 1em;
+  --margin-tag-callout-gap: 0.65em;
+  --margin-stacked-heading-gap: 0.3em;
+  --margin-quote-line-cap: 0.28em;
+  --margin-settings-nav-width: 252px;
+  --margin-settings-row-padding: 17px;
 
-  --font-interface-theme: var(--eone-font-interface);
-  --font-text-theme: var(--eone-font-text);
-  --font-monospace-theme: var(--eone-font-monospace);
-  --font-text-size: var(--eone-font-text-size);
-  --line-height-normal: var(--eone-line-height);
-  --file-line-width: var(--eone-reading-width);
-  --radius-s: max(2px, calc(var(--eone-radius) - 3px));
-  --radius-m: var(--eone-radius);
-  --radius-l: calc(var(--eone-radius) + 4px);
-  --input-radius: var(--eone-radius);
-  --button-radius: var(--eone-radius);
-  --tab-radius-active: var(--eone-radius) var(--eone-radius) 0 0;
-  --nav-item-radius: var(--eone-hover-radius);
-  --nav-item-background-hover: var(--eone-bg-hover);
-  --nav-item-background-active: var(--eone-bg-active);
-  --nav-item-background-selected: var(--eone-bg-active);
+  --font-interface-theme: var(--margin-font-interface);
+  --font-text-theme: var(--margin-font-text);
+  --font-monospace-theme: var(--margin-font-monospace);
+  --line-height-normal: var(--margin-line-height);
+  --file-line-width: var(--margin-reading-width);
+  --p-spacing: var(--margin-paragraph-spacing);
+  --bold-weight: 700;
+  --h1-size: 1.72em;
+  --h2-size: 1.4em;
+  --h3-size: 1.2em;
+  --h4-size: 1.12em;
+  --h5-size: 1em;
+  --h6-size: 0.9em;
+  --h1-weight: 650;
+  --h2-weight: 700;
+  --h3-weight: 650;
+  --h4-weight: 650;
+  --h5-weight: 650;
+  --h6-weight: 650;
+  --h1-line-height: 1.22;
+  --h2-line-height: 1.22;
+  --h3-line-height: 1.22;
+  --h4-line-height: 1.22;
+  --h5-line-height: 1.22;
+  --h6-line-height: 1.22;
+  --h5-color: var(--text-muted);
+  --h6-color: var(--text-muted);
+  --code-radius: var(--margin-code-radius);
+  --callout-radius: var(--radius-m);
+  --callout-padding: 0;
+  --callout-title-padding: 0.37em 0.85em;
+  --callout-content-padding: 0 0.9em 0.39em;
+  --callout-border-width: 1px;
+  --table-border-width: 1px;
+  --table-header-weight: 400;
+  --radius-s: calc(var(--margin-radius) * 0.5);
+  --radius-m: var(--margin-radius);
+  --radius-l: calc(var(--margin-radius) * 1.67);
+  --input-radius: var(--margin-radius);
+  --button-radius: var(--margin-radius);
+  --tab-radius-active: var(--margin-radius) var(--margin-radius) 0 0;
+  --nav-item-padding: 4px 8px;
+  --nav-item-radius: var(--margin-hover-radius);
+  --nav-item-background-hover: var(--margin-bg-hover);
+  --nav-item-background-active: var(--margin-bg-active);
+  --nav-item-background-selected: var(--margin-bg-active);
   --tab-background-active: var(--background-primary);
   --checkbox-radius: 3px;
-  --modal-radius: calc(var(--eone-radius) + 4px);
-  --blockquote-border-color: var(--eone-quote-border);
+  --modal-radius: var(--radius-l);
+  --blockquote-border-color: var(--margin-quote-border);
   --blockquote-border-thickness: 3px;
   --blockquote-color: var(--text-muted);
   --blockquote-background-color: transparent;
@@ -193,71 +214,77 @@ body {
   --titlebar-text-color-focused: var(--icon-color);
 }
 
-body.eone-sidebar-compact {
-  --eone-sidebar-item-height: 25px;
+body.margin-sidebar-compact {
+  --margin-sidebar-item-height: 25px;
+  --nav-item-padding: 2px 8px;
 }
 
-body.eone-sidebar-comfortable {
-  --eone-sidebar-item-height: 30px;
+body.margin-sidebar-comfortable {
+  --margin-sidebar-item-height: 30px;
+  --nav-item-padding: 4px 8px;
+}
+
+body.margin-enable-table-stripes {
+  --table-row-alt-background: var(--margin-table-stripe);
 }
 
 /* 3. Light and dark color variables */
 
 .theme-light {
   color-scheme: light;
-  --eone-callout-bg-alpha: 0.045;
-  --eone-callout-border-alpha: 0.16;
-  --eone-callout-emphasis-bg-alpha: 0.068;
-  --eone-callout-emphasis-bar-alpha: 0.62;
-  --eone-callout-quote-bg-alpha: 0.032;
-  --eone-bg-primary: var(--eone-light-bg-warmth);
-  --eone-bg-secondary: #f6f6f3;
-  --eone-bg-elevated: #fffdf9;
-  --eone-bg-hover: #f0efec;
-  --eone-bg-active: #edece8;
-  --eone-border: #dedbd2;
-  --eone-border-strong: #c8c3b8;
-  --eone-text-normal: #25231f;
-  --eone-text-muted: #66625b;
-  --eone-text-faint: #918b82;
-  --eone-code-bg: rgba(61, 61, 58, 0.055);
-  --eone-code-block-bg: #ffffff;
-  --eone-code-block-border: #e5e4e4;
-  --eone-inline-code: #8a3f27;
-  --eone-quote-border: #e3e3e1;
-  --eone-active-line-marker: #dadada;
-  --eone-selection: color-mix(
+  --margin-callout-bg-alpha: 0.045;
+  --margin-callout-border-alpha: 0.16;
+  --margin-callout-emphasis-bg-alpha: 0.068;
+  --margin-callout-emphasis-bar-alpha: 0.62;
+  --margin-callout-quote-bg-alpha: 0.032;
+  --margin-bg-primary: #fcfcfb;
+  --margin-bg-secondary: color-mix(in srgb, var(--margin-bg-primary) 97.2%, var(--margin-text-normal));
+  --margin-bg-elevated: color-mix(in srgb, var(--margin-bg-primary) 55%, #ffffff);
+  --margin-bg-hover: color-mix(in srgb, var(--margin-bg-primary) 94.5%, var(--margin-text-normal));
+  --margin-bg-active: color-mix(in srgb, var(--margin-bg-primary) 93%, var(--margin-text-normal));
+  --margin-border: #dedbd2;
+  --margin-border-strong: #c8c3b8;
+  --margin-text-normal: #25231f;
+  --margin-text-muted: #66625b;
+  --margin-text-faint: #918b82;
+  --margin-code-bg: rgba(61, 61, 58, 0.055);
+  --margin-code-block-bg: #ffffff;
+  --margin-code-block-border: #e5e4e4;
+  --margin-inline-code: #8a3f27;
+  --margin-quote-border: #e3e3e1;
+  --margin-active-line-marker: #dadada;
+  --margin-selection: color-mix(
     in srgb,
     var(--interactive-accent) 19%,
     transparent
   );
-  --eone-highlight: rgba(255, 208, 0, 0.4);
-  --eone-shadow: rgba(68, 57, 47, 0.1);
-  --eone-table-stripe: rgba(79, 68, 57, 0.032);
-  --eone-table-border: rgba(37, 35, 31, 0.12);
-  --eone-table-header-border: rgba(37, 35, 31, 0.16);
-  --eone-table-header-bg: rgba(37, 35, 31, 0.045);
-  --eone-table-selection: color-mix(in srgb, var(--interactive-accent) 9%, transparent);
-  --eone-table-selection-border: color-mix(in srgb, var(--interactive-accent) 78%, transparent);
-  --eone-settings-bg: #ffffff;
-  --eone-settings-nav-bg: #fcfcfb;
-  --eone-settings-input-bg: #ffffff;
-  --eone-settings-divider: #ececea;
-  --eone-settings-picker-border: #dbdbdb;
-  --eone-settings-picker-hover: #f3f3f3;
-  --eone-settings-button-border: #dbdbdb;
-  --eone-settings-button-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --eone-settings-control-border: #e6e6e6;
-  --eone-claudian-input-bg: #ffffff;
-  --eone-plugin-menu-bg: #ffffff;
-  --eone-plugin-menu-border: #e3e3e1;
-  --eone-plugin-menu-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-  --eone-tooltip-color: var(--eone-bg-primary);
+  --margin-highlight: rgba(255, 208, 0, 0.4);
+  --margin-shadow: rgba(68, 57, 47, 0.1);
+  --margin-table-stripe: rgba(79, 68, 57, 0.032);
+  --margin-table-border: rgba(37, 35, 31, 0.12);
+  --margin-table-header-border: rgba(37, 35, 31, 0.16);
+  --margin-table-header-bg: rgba(37, 35, 31, 0.045);
+  --margin-table-selection: color-mix(in srgb, var(--interactive-accent) 9%, transparent);
+  --margin-table-selection-border: color-mix(in srgb, var(--interactive-accent) 78%, transparent);
+  --margin-settings-bg: #ffffff;
+  --margin-settings-nav-bg: var(--margin-bg-primary);
+  --margin-settings-input-bg: #ffffff;
+  --margin-settings-divider: #ececea;
+  --margin-settings-picker-border: #dbdbdb;
+  --margin-settings-picker-hover: #f3f3f3;
+  --margin-settings-button-border: #dbdbdb;
+  --margin-settings-button-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --margin-settings-control-border: #e6e6e6;
+  --margin-claudian-input-bg: #ffffff;
+  --margin-plugin-menu-bg: #ffffff;
+  --margin-plugin-menu-border: #e3e3e1;
+  --margin-plugin-menu-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --margin-tooltip-color: var(--margin-bg-primary);
 
-  --background-secondary-alt: #eeece5;
+  --background-secondary-alt: color-mix(in srgb, var(--margin-bg-primary) 92%, var(--margin-text-normal));
   --background-modifier-border-focus: color-mix(in srgb, var(--interactive-accent) 62%, transparent);
   --background-modifier-cover: rgba(45, 42, 38, 0.3);
-  --background-modifier-message: var(--eone-text-normal);
+  --background-modifier-message: var(--margin-text-normal);
   --callout-default: rgb(84, 114, 146);
   --callout-info: rgb(66, 116, 158);
   --callout-todo: rgb(90, 108, 158);
@@ -289,56 +316,56 @@ body.eone-sidebar-comfortable {
 
 .theme-dark {
   color-scheme: dark;
-  --eone-callout-bg-alpha: 0.08;
-  --eone-callout-border-alpha: 0.24;
-  --eone-callout-emphasis-bg-alpha: 0.11;
-  --eone-callout-emphasis-bar-alpha: 0.72;
-  --eone-callout-quote-bg-alpha: 0.055;
-  --eone-bg-primary: var(--eone-dark-bg-brightness);
-  --eone-bg-secondary: #20201e;
-  --eone-bg-elevated: #30302e;
-  --eone-bg-hover: #232323;
-  --eone-bg-active: #343434;
-  --eone-border: #41413d;
-  --eone-border-strong: #595851;
-  --eone-text-normal: #f0ede6;
-  --eone-text-muted: #c2c0b6;
-  --eone-text-faint: #89877f;
-  --eone-code-bg: rgba(194, 192, 182, 0.07);
-  --eone-code-block-bg: #0d1117;
-  --eone-code-block-border: color-mix(in srgb, #30363d 45%, transparent);
-  --eone-inline-code: #f0a486;
-  --eone-quote-border: #4a4b48;
-  --eone-active-line-marker: #555652;
-  --eone-selection: color-mix(
+  --margin-callout-bg-alpha: 0.08;
+  --margin-callout-border-alpha: 0.24;
+  --margin-callout-emphasis-bg-alpha: 0.11;
+  --margin-callout-emphasis-bar-alpha: 0.72;
+  --margin-callout-quote-bg-alpha: 0.055;
+  --margin-bg-primary: #20201f;
+  --margin-bg-secondary: color-mix(in srgb, var(--margin-bg-primary) 96%, #000000);
+  --margin-bg-elevated: color-mix(in srgb, var(--margin-bg-primary) 92.5%, var(--margin-text-normal));
+  --margin-bg-hover: color-mix(in srgb, var(--margin-bg-primary) 97%, var(--margin-text-normal));
+  --margin-bg-active: color-mix(in srgb, var(--margin-bg-primary) 90.5%, var(--margin-text-normal));
+  --margin-border: #41413d;
+  --margin-border-strong: #595851;
+  --margin-text-normal: #f0ede6;
+  --margin-text-muted: #c2c0b6;
+  --margin-text-faint: #89877f;
+  --margin-code-bg: rgba(194, 192, 182, 0.07);
+  --margin-code-block-bg: #0d1117;
+  --margin-code-block-border: color-mix(in srgb, #30363d 45%, transparent);
+  --margin-inline-code: #f0a486;
+  --margin-quote-border: #4a4b48;
+  --margin-active-line-marker: #555652;
+  --margin-selection: color-mix(
     in srgb,
     var(--interactive-accent) 22%,
     transparent
   );
-  --eone-highlight: rgba(255, 208, 0, 0.28);
-  --eone-shadow: rgba(0, 0, 0, 0.24);
-  --eone-table-stripe: rgba(255, 244, 232, 0.026);
-  --eone-table-border: rgba(240, 237, 230, 0.17);
-  --eone-table-header-border: rgba(240, 237, 230, 0.22);
-  --eone-table-header-bg: rgba(240, 237, 230, 0.06);
-  --eone-table-selection: color-mix(in srgb, var(--interactive-accent) 13%, transparent);
-  --eone-table-selection-border: color-mix(in srgb, var(--interactive-accent) 86%, transparent);
-  --eone-settings-bg: #2c2c2a;
-  --eone-settings-nav-bg: #1a1a19;
-  --eone-settings-input-bg: #262625;
-  --eone-settings-divider: #3a3a38;
-  --eone-settings-picker-border: #464644;
-  --eone-settings-picker-hover: var(--eone-bg-hover);
-  --eone-settings-button-border: #464644;
-  --eone-settings-button-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-  --eone-settings-control-border: #53534f;
-  --eone-claudian-input-bg: #2c2c2a;
-  --eone-tooltip-color: var(--eone-text-normal);
+  --margin-highlight: rgba(255, 208, 0, 0.28);
+  --margin-shadow: rgba(0, 0, 0, 0.24);
+  --margin-table-stripe: rgba(255, 244, 232, 0.026);
+  --margin-table-border: rgba(240, 237, 230, 0.17);
+  --margin-table-header-border: rgba(240, 237, 230, 0.22);
+  --margin-table-header-bg: rgba(240, 237, 230, 0.06);
+  --margin-table-selection: color-mix(in srgb, var(--interactive-accent) 13%, transparent);
+  --margin-table-selection-border: color-mix(in srgb, var(--interactive-accent) 86%, transparent);
+  --margin-settings-bg: #2c2c2a;
+  --margin-settings-nav-bg: color-mix(in srgb, var(--margin-bg-primary) 82%, #000000);
+  --margin-settings-input-bg: #262625;
+  --margin-settings-divider: #3a3a38;
+  --margin-settings-picker-border: #464644;
+  --margin-settings-picker-hover: var(--margin-bg-hover);
+  --margin-settings-button-border: #464644;
+  --margin-settings-button-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --margin-settings-control-border: #53534f;
+  --margin-claudian-input-bg: #2c2c2a;
+  --margin-tooltip-color: var(--margin-text-normal);
 
-  --background-secondary-alt: #2c2c2a;
+  --background-secondary-alt: color-mix(in srgb, var(--margin-bg-primary) 94%, var(--margin-text-normal));
   --background-modifier-border-focus: color-mix(in srgb, var(--interactive-accent) 66%, transparent);
   --background-modifier-cover: rgba(14, 13, 12, 0.55);
-  --background-modifier-message: var(--eone-bg-elevated);
+  --background-modifier-message: var(--margin-bg-elevated);
   --callout-default: rgb(138, 174, 206);
   --callout-info: rgb(120, 178, 220);
   --callout-todo: rgb(148, 168, 220);
@@ -372,40 +399,48 @@ body.eone-sidebar-comfortable {
 .theme-dark {
   --margin-accent: var(--interactive-accent);
   --margin-accent-strong: var(--interactive-accent-hover);
-  --eone-table-surface: transparent;
-  --eone-nav-item-hover: var(--eone-bg-hover);
-  --eone-nav-item-active: var(--eone-bg-active);
-  --eone-icon-button-hover: var(--eone-bg-hover);
-  --eone-settings-nav-active: var(--eone-bg-active);
-  --eone-settings-option-hover: var(--eone-bg-hover);
-  --eone-settings-checkmark: var(--margin-accent);
-  --eone-settings-toggle-active: var(--margin-accent);
+  --margin-table-surface: transparent;
+  --margin-nav-item-hover: var(--margin-bg-hover);
+  --margin-nav-item-active: var(--margin-bg-active);
+  --margin-icon-button-hover: var(--margin-bg-hover);
+  --margin-settings-nav-active: var(--margin-bg-active);
+  --margin-settings-option-hover: var(--margin-bg-hover);
+  --margin-settings-checkmark: var(--margin-accent);
+  --margin-settings-toggle-active: var(--margin-accent);
 
-  --background-primary: var(--eone-bg-primary);
-  --background-primary-alt: var(--eone-bg-elevated);
-  --background-secondary: var(--eone-bg-secondary);
-  --background-modifier-hover: var(--eone-bg-hover);
-  --background-modifier-active-hover: var(--eone-bg-active);
-  --background-modifier-border: var(--eone-border);
-  --background-modifier-border-hover: var(--eone-border-strong);
-  --background-modifier-form-field: var(--eone-bg-elevated);
-  --background-modifier-form-field-highlighted: var(--eone-bg-primary);
-  --background-modifier-box-shadow: var(--eone-shadow);
-  --text-normal: var(--eone-text-normal);
-  --text-muted: var(--eone-text-muted);
-  --text-faint: var(--eone-text-faint);
-  --interactive-normal: var(--eone-bg-elevated);
-  --interactive-hover: var(--eone-bg-hover);
-  --text-selection: var(--eone-selection);
-  --text-highlight-bg: var(--eone-highlight);
-  --code-background: var(--eone-code-bg);
+  --background-primary: var(--margin-bg-primary);
+  --background-primary-alt: var(--margin-bg-elevated);
+  --background-secondary: var(--margin-bg-secondary);
+  --background-modifier-hover: var(--margin-bg-hover);
+  --background-modifier-active-hover: var(--margin-bg-active);
+  --background-modifier-border: var(--margin-border);
+  --background-modifier-border-hover: var(--margin-border-strong);
+  --background-modifier-form-field: var(--margin-bg-elevated);
+  --background-modifier-form-field-highlighted: var(--margin-bg-primary);
+  --background-modifier-box-shadow: var(--margin-shadow);
+  --text-normal: var(--margin-text-normal);
+  --text-muted: var(--margin-text-muted);
+  --text-faint: var(--margin-text-faint);
+  --interactive-normal: var(--margin-bg-elevated);
+  --interactive-hover: var(--margin-bg-hover);
+  --text-selection: var(--margin-selection);
+  --text-highlight-bg: var(--margin-highlight);
+  --code-background: var(--margin-code-bg);
   --code-operator: var(--code-keyword);
-  --icon-color: var(--eone-text-muted);
-  --icon-color-hover: var(--eone-text-normal);
+  --icon-color: var(--margin-text-muted);
+  --icon-color-hover: var(--margin-text-normal);
   --icon-color-active: var(--margin-accent-strong);
-  --divider-color: var(--eone-border);
-  --divider-color-hover: var(--eone-border-strong);
+  --divider-color: var(--margin-border);
+  --divider-color-hover: var(--margin-border-strong);
   --scrollbar-bg: transparent;
+  --modal-background: var(--background-primary-alt);
+  --checkbox-color: var(--margin-accent);
+  --checkbox-color-hover: var(--margin-accent-strong);
+  --checkbox-border-color: var(--margin-border-strong);
+  --table-border-color: var(--margin-table-border);
+  --table-header-background: var(--margin-table-header-bg);
+  --table-header-background-hover: var(--margin-bg-hover);
+  --table-row-background-hover: var(--margin-bg-hover);
 }
 
 /* 4. Typography */
@@ -431,75 +466,75 @@ textarea {
 
 .markdown-preview-view p,
 .callout-content > p {
-  margin-block: var(--eone-paragraph-spacing);
+  margin-block: var(--p-spacing);
 }
 
 .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
 .markdown-source-view .cm-header {
   color: var(--text-normal);
   font-family: var(--font-text);
-  font-weight: 650;
+  font-weight: var(--h1-weight);
   letter-spacing: -0.012em;
-  line-height: 1.22;
+  line-height: var(--h1-line-height);
 }
 
 .markdown-rendered h1,
 .markdown-source-view .HyperMD-header-1 {
-  --eone-heading-margin-start: 0.65em;
-  --eone-heading-margin-end: 0.75em;
-  font-size: 1.72em;
-  margin-block: var(--eone-heading-margin-start) var(--eone-heading-margin-end);
+  --margin-heading-margin-start: 0.65em;
+  --margin-heading-margin-end: 0.75em;
+  font-size: var(--h1-size);
+  margin-block: var(--margin-heading-margin-start) var(--margin-heading-margin-end);
 }
 
 /* HyperMD-header-* are stable Live Preview line classes supplied by Obsidian. */
 .markdown-rendered h2,
 .markdown-source-view .HyperMD-header-2 {
-  --eone-heading-margin-start: 0.55em;
-  --eone-heading-margin-end: 0.7em;
-  font-size: 1.4em;
-  font-weight: 700;
-  margin-block: var(--eone-heading-margin-start) var(--eone-heading-margin-end);
+  --margin-heading-margin-start: 0.55em;
+  --margin-heading-margin-end: 0.7em;
+  font-size: var(--h2-size);
+  font-weight: var(--h2-weight);
+  margin-block: var(--margin-heading-margin-start) var(--margin-heading-margin-end);
 }
 
-body.eone-enable-h2-decoration .markdown-rendered h2,
-body.eone-enable-h2-decoration .markdown-source-view .HyperMD-header-2 {
+body.margin-enable-h2-decoration .markdown-rendered h2,
+body.margin-enable-h2-decoration .markdown-source-view .HyperMD-header-2 {
   border-inline-start: 3px solid var(--margin-accent);
   padding-inline-start: 0.68em;
 }
 
 .markdown-rendered h3,
 .markdown-source-view .HyperMD-header-3 {
-  --eone-heading-margin-start: 0.45em;
-  --eone-heading-margin-end: 0.65em;
-  font-size: 1.2em;
-  margin-block: var(--eone-heading-margin-start) var(--eone-heading-margin-end);
+  --margin-heading-margin-start: 0.45em;
+  --margin-heading-margin-end: 0.65em;
+  font-size: var(--h3-size);
+  margin-block: var(--margin-heading-margin-start) var(--margin-heading-margin-end);
 }
 
 .markdown-rendered h4,
 .markdown-source-view .HyperMD-header-4 {
-  --eone-heading-margin-start: 0.4em;
-  --eone-heading-margin-end: 0.6em;
-  font-size: 1.12em;
-  margin-block: var(--eone-heading-margin-start) var(--eone-heading-margin-end);
+  --margin-heading-margin-start: 0.4em;
+  --margin-heading-margin-end: 0.6em;
+  font-size: var(--h4-size);
+  margin-block: var(--margin-heading-margin-start) var(--margin-heading-margin-end);
 }
 
 .markdown-rendered h5,
 .markdown-source-view .HyperMD-header-5 {
-  --eone-heading-margin-start: 0.35em;
-  --eone-heading-margin-end: 0.55em;
-  color: var(--text-muted);
-  font-size: 1em;
-  margin-block: var(--eone-heading-margin-start) var(--eone-heading-margin-end);
+  --margin-heading-margin-start: 0.35em;
+  --margin-heading-margin-end: 0.55em;
+  color: var(--h5-color);
+  font-size: var(--h5-size);
+  margin-block: var(--margin-heading-margin-start) var(--margin-heading-margin-end);
 }
 
 .markdown-rendered h6,
 .markdown-source-view .HyperMD-header-6 {
-  --eone-heading-margin-start: 0.3em;
-  --eone-heading-margin-end: 0.5em;
-  color: var(--text-muted);
-  font-size: 0.9em;
+  --margin-heading-margin-start: 0.3em;
+  --margin-heading-margin-end: 0.5em;
+  color: var(--h6-color);
+  font-size: var(--h6-size);
   letter-spacing: 0.035em;
-  margin-block: var(--eone-heading-margin-start) var(--eone-heading-margin-end);
+  margin-block: var(--margin-heading-margin-start) var(--margin-heading-margin-end);
   text-transform: none;
 }
 
@@ -508,17 +543,17 @@ body.eone-enable-h2-decoration .markdown-source-view .HyperMD-header-2 {
    by the corresponding Live Preview heading. */
 .markdown-rendered :is(p, pre, table, ul, ol) + :is(h1, h2, h3, h4, h5, h6),
 .markdown-rendered div:is(.el-blockquote, .el-p, .el-pre, .el-table, .el-ul, .el-ol) + div > :is(h1, h2, h3, h4, h5, h6) {
-  margin-top: var(--eone-heading-margin-start);
+  margin-top: var(--margin-heading-margin-start);
 }
 
 .markdown-source-view .HyperMD-header {
-  line-height: 1.22;
+  line-height: var(--h1-line-height);
 }
 
 /* CodeMirror clears line margins with !important. Use line padding so Live
    Preview follows the same before/after heading rhythm as Reading view. */
 .markdown-source-view.mod-cm6.is-live-preview .cm-s-obsidian .cm-line.HyperMD-header {
-  padding-block: var(--eone-heading-margin-start) var(--eone-heading-margin-end);
+  padding-block: var(--margin-heading-margin-start) var(--margin-heading-margin-end);
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .cm-s-obsidian .cm-line.HyperMD-header + .cm-line.HyperMD-header {
@@ -528,13 +563,13 @@ body.eone-enable-h2-decoration .markdown-source-view .HyperMD-header-2 {
 /* Keep the following hierarchy heading compact; adjacent block margins collapse in Reading view. */
 .markdown-rendered :is(h1, h2, h3, h4, h5, h6) + :is(h1, h2, h3, h4, h5, h6),
 .markdown-rendered div:is(.el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6) + div > :is(h1, h2, h3, h4, h5, h6) {
-  margin-block-start: var(--eone-stacked-heading-gap);
+  margin-block-start: var(--margin-stacked-heading-gap);
 }
 
 strong,
 .cm-strong {
   color: var(--text-normal);
-  font-weight: 700;
+  font-weight: var(--bold-weight);
 }
 
 em,
@@ -590,7 +625,7 @@ mark,
 
 .workspace-tab-header {
   color: var(--text-muted);
-  transition: color var(--eone-transition-fast), background-color var(--eone-transition-medium);
+  transition: color var(--margin-transition-fast), background-color var(--margin-transition-medium);
 }
 
 .workspace-tab-header:hover {
@@ -641,9 +676,9 @@ mark,
 
 .nav-files-container {
   padding: 4px 6px 12px;
-  --nav-item-background-hover: var(--eone-nav-item-hover);
-  --nav-item-background-active: var(--eone-nav-item-active);
-  --nav-item-background-selected: var(--eone-nav-item-active);
+  --nav-item-background-hover: var(--margin-nav-item-hover);
+  --nav-item-background-active: var(--margin-nav-item-active);
+  --nav-item-background-selected: var(--margin-nav-item-active);
   --nav-item-weight-active: 620;
 }
 
@@ -665,11 +700,18 @@ mark,
 }
 
 .nav-file-title,
+.nav-folder-title,
+.outline .tree-item-self,
+.tag-pane-tag.tree-item-self,
+.backlink-pane .tree-item-self {
+  min-height: var(--margin-sidebar-item-height);
+}
+
+.nav-file-title,
 .nav-folder-title {
-  min-height: var(--eone-sidebar-item-height);
   color: var(--text-muted);
   align-items: center;
-  transition: color var(--eone-transition-fast), background-color var(--eone-transition-medium);
+  transition: color var(--margin-transition-fast), background-color var(--margin-transition-medium);
 }
 
 .nav-folder-title {
@@ -679,7 +721,7 @@ mark,
 .nav-file-title:hover,
 .nav-folder-title:hover {
   color: var(--text-normal);
-  background: var(--eone-nav-item-hover);
+  background: var(--margin-nav-item-hover);
 }
 
 .nav-file-title:hover .nav-file-title-content,
@@ -690,7 +732,7 @@ mark,
 .nav-file-title.is-active,
 .nav-folder-title.is-active {
   color: var(--text-normal);
-  background: var(--eone-nav-item-active);
+  background: var(--margin-nav-item-active);
   font-weight: 620;
 }
 
@@ -719,18 +761,18 @@ mark,
 }
 
 .tree-item-self:hover {
-  background: var(--eone-bg-hover);
+  background: var(--margin-bg-hover);
 }
 
 .tree-item-self.is-selected,
 .tree-item-self.is-active {
-  background: var(--eone-bg-active);
+  background: var(--margin-bg-active);
   color: var(--text-normal);
 }
 
 .tree-item-self.nav-file-title:is(.is-active, .is-selected),
 .tree-item-self.nav-folder-title:is(.is-active, .is-selected) {
-  background: var(--eone-nav-item-active);
+  background: var(--margin-nav-item-active);
 }
 
 .tree-item-icon,
@@ -782,7 +824,7 @@ mark,
   inset-block: 0.2em;
   inset-inline-start: -0.8em;
   width: 3px;
-  background: var(--eone-active-line-marker);
+  background: var(--margin-active-line-marker);
   border-radius: 999px;
   pointer-events: none;
 }
@@ -846,14 +888,20 @@ mark,
 
 input[type="checkbox"],
 .task-list-item-checkbox {
-  border-color: var(--eone-border-strong);
-  accent-color: var(--margin-accent);
+  border-color: var(--checkbox-border-color);
+  accent-color: var(--checkbox-color);
 }
 
 input[type="checkbox"]:checked,
 .task-list-item-checkbox:checked {
-  background-color: var(--margin-accent);
-  border-color: var(--margin-accent);
+  background-color: var(--checkbox-color);
+  border-color: var(--checkbox-color);
+}
+
+input[type="checkbox"]:checked:hover,
+.task-list-item-checkbox:checked:hover {
+  background-color: var(--checkbox-color-hover);
+  border-color: var(--checkbox-color-hover);
 }
 
 .task-list-item.is-checked,
@@ -914,11 +962,11 @@ pre,
 
 .markdown-rendered :not(pre) > code,
 .markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting):where(:not(.HyperMD-codeblock *)) {
-  color: var(--eone-inline-code);
+  color: var(--margin-inline-code);
   background: var(--code-background);
-  border: 1px solid var(--eone-inline-code-border);
-  border-radius: 4px;
-  padding: var(--eone-inline-code-padding-block) var(--eone-inline-code-padding-inline);
+  border: 1px solid var(--margin-inline-code-border);
+  border-radius: min(4px, var(--code-radius));
+  padding: var(--margin-inline-code-padding-block) var(--margin-inline-code-padding-inline);
   font-size: 0.9em;
   line-height: 1.2;
 }
@@ -927,33 +975,33 @@ pre,
    on inline code, and preserve spacing without changing plugin settings. */
 .markdown-rendered :not(pre) > code,
 .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-inline-code {
-  --inline-code-padding-vertical: var(--eone-inline-code-padding-block);
-  --inline-code-padding-horizontal: var(--eone-inline-code-padding-inline);
-  --border-radius: 4px;
-  --code-border-color: var(--eone-inline-code-border);
+  --inline-code-padding-vertical: var(--margin-inline-code-padding-block);
+  --inline-code-padding-horizontal: var(--margin-inline-code-padding-inline);
+  --border-radius: min(4px, var(--code-radius));
+  --code-border-color: var(--margin-inline-code-border);
 }
 
 .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-inline-code {
-  padding-block: var(--eone-inline-code-padding-block);
+  padding-block: var(--margin-inline-code-padding-block);
   line-height: 1.2;
 }
 
 body .markdown-rendered :not(pre) > code,
 body.codeblock-customizer.codeblock-customizer-style-inline-code .markdown-rendered :not(pre) > code.codeblock-customizer-inline-code,
 body .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-inline-code {
-  margin-inline: var(--eone-inline-code-gap);
+  margin-inline: var(--margin-inline-code-gap);
 }
 
 /* Adjacent editor tokens form one code pill; negative start margin cancels the
    preceding token's trailing gap so spacing remains only at the pill edges. */
 body .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-inline-code + .cm-inline-code {
-  margin-inline-start: calc(-1 * var(--eone-inline-code-gap));
+  margin-inline-start: calc(-1 * var(--margin-inline-code-gap));
 }
 
 .markdown-rendered pre {
-  background: var(--eone-code-block-bg);
-  border: 1px solid var(--eone-code-block-border);
-  border-radius: var(--eone-code-radius);
+  background: var(--margin-code-block-bg);
+  border: 1px solid var(--margin-code-block-border);
+  border-radius: var(--code-radius);
   padding: var(--size-4-3) var(--size-4-4);
   line-height: 1.58;
   box-shadow: none;
@@ -1008,22 +1056,22 @@ body .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-inline-c
 
 /* cm-line.HyperMD-codeblock covers fenced code in Live Preview. */
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
-  background: var(--eone-code-block-bg);
-  border-inline: 1px solid var(--eone-code-block-border);
+  background: var(--margin-code-block-bg);
+  border-inline: 1px solid var(--margin-code-block-border);
   line-height: 1.58;
 }
 
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin {
-  border-top: 1px solid var(--eone-code-block-border);
-  border-start-start-radius: var(--eone-code-radius);
-  border-start-end-radius: var(--eone-code-radius);
+  border-top: 1px solid var(--margin-code-block-border);
+  border-start-start-radius: var(--code-radius);
+  border-start-end-radius: var(--code-radius);
   padding-top: 0.55em;
 }
 
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end {
-  border-bottom: 1px solid var(--eone-code-block-border);
-  border-end-start-radius: var(--eone-code-radius);
-  border-end-end-radius: var(--eone-code-radius);
+  border-bottom: 1px solid var(--margin-code-block-border);
+  border-end-start-radius: var(--code-radius);
+  border-end-end-radius: var(--code-radius);
   padding-bottom: 0.55em;
 }
 
@@ -1063,9 +1111,9 @@ body .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-inline-c
 }
 
 .markdown-source-view.mod-cm6 .cm-table-widget {
-  --table-selection: var(--eone-table-selection);
+  --table-selection: var(--margin-table-selection);
   --table-selection-blend-mode: normal;
-  --table-selection-border-color: var(--eone-table-selection-border);
+  --table-selection-border-color: var(--margin-table-selection-border);
   --table-selection-border-width: 2px;
   --table-selection-border-radius: calc(var(--radius-s) + 1px);
   width: calc(100% + var(--table-drag-handle-size) + var(--table-drag-handle-size));
@@ -1089,7 +1137,7 @@ body .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-inline-c
 .markdown-source-view.mod-cm6 .cm-table-widget table {
   width: 100%;
   max-width: 100%;
-  border: 1px solid var(--eone-table-border);
+  border: var(--table-border-width) solid var(--table-border-color);
   border-radius: var(--radius-m);
   border-collapse: separate;
   border-spacing: 0;
@@ -1127,36 +1175,36 @@ body .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-inline-c
 .markdown-rendered thead th,
 .markdown-source-view.mod-cm6 .cm-table-widget th {
   color: var(--text-normal);
-  background: var(--eone-table-header-bg);
-  border-block-end: 1px solid var(--eone-table-header-border);
-  font-weight: 400;
+  background: var(--table-header-background);
+  border-block-end: var(--table-border-width) solid var(--margin-table-header-border);
+  font-weight: var(--table-header-weight);
 }
 
 .markdown-rendered thead tr:first-child > th:first-child,
 .markdown-source-view.mod-cm6 .cm-table-widget thead tr:first-child > th:first-child {
-  border-start-start-radius: calc(var(--radius-m) - 1px);
+  border-start-start-radius: max(0px, calc(var(--radius-m) - 1px));
 }
 
 .markdown-rendered thead tr:first-child > th:last-child,
 .markdown-source-view.mod-cm6 .cm-table-widget thead tr:first-child > th:last-child {
-  border-start-end-radius: calc(var(--radius-m) - 1px);
+  border-start-end-radius: max(0px, calc(var(--radius-m) - 1px));
 }
 
 .markdown-rendered tbody td,
 .markdown-source-view.mod-cm6 .cm-table-widget tbody td {
-  background: var(--eone-table-surface);
-  border-block-end: 1px solid var(--eone-table-border);
-  transition: background-color var(--eone-transition-fast);
+  background: var(--margin-table-surface);
+  border-block-end: var(--table-border-width) solid var(--table-border-color);
+  transition: background-color var(--margin-transition-fast);
 }
 
 /* Reading view also applies an alternating-column background to header cells. */
 .markdown-preview-view thead tr > th:nth-child(even) {
-  background-color: var(--eone-table-header-bg);
+  background-color: var(--table-header-background);
 }
 
 /* Obsidian gives even columns a separate background in Reading view. */
 .markdown-rendered tbody tr > td:nth-child(2n+2) {
-  background: var(--eone-table-surface);
+  background: var(--margin-table-surface);
 }
 
 .markdown-rendered tbody tr:last-child > td,
@@ -1166,24 +1214,24 @@ body .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-inline-c
 
 .markdown-rendered tbody tr:last-child > td:first-child,
 .markdown-source-view.mod-cm6 .cm-table-widget tbody tr:last-child > td:first-child {
-  border-end-start-radius: calc(var(--radius-m) - 1px);
+  border-end-start-radius: max(0px, calc(var(--radius-m) - 1px));
 }
 
 .markdown-rendered tbody tr:last-child > td:last-child,
 .markdown-source-view.mod-cm6 .cm-table-widget tbody tr:last-child > td:last-child {
-  border-end-end-radius: calc(var(--radius-m) - 1px);
+  border-end-end-radius: max(0px, calc(var(--radius-m) - 1px));
 }
 
-:where(body.eone-enable-table-stripes) .markdown-rendered tbody tr:nth-child(even) td,
-:where(body.eone-enable-table-stripes) .markdown-source-view.mod-cm6 .cm-table-widget tbody tr:nth-child(even) td {
-  background: var(--eone-table-stripe);
+:where(body.margin-enable-table-stripes) .markdown-rendered tbody tr:nth-child(even) td,
+:where(body.margin-enable-table-stripes) .markdown-source-view.mod-cm6 .cm-table-widget tbody tr:nth-child(even) td {
+  background: var(--table-row-alt-background);
 }
 
 /* Keep Reading-view hover above Obsidian's alternating-column rules and zebra stripes. */
 .markdown-rendered thead tr > th:hover,
 .markdown-rendered tbody tr > td:hover,
 .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper:hover {
-  background: var(--eone-bg-hover);
+  background: var(--table-row-background-hover);
 }
 
 .table-wrapper {
@@ -1216,7 +1264,7 @@ blockquote,
 
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:first-child::before,
 .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-quote) + .cm-line.HyperMD-quote::before {
-  top: var(--eone-quote-line-cap);
+  top: var(--margin-quote-line-cap);
 }
 
 .markdown-source-view.mod-cm6 span.cm-formatting-quote {
@@ -1225,10 +1273,10 @@ blockquote,
 
 .callout {
   --callout-color: var(--callout-default);
-  background: color-mix(in srgb, var(--callout-color) calc(var(--eone-callout-bg-alpha) * 100%), transparent);
-  border: 1px solid color-mix(in srgb, var(--callout-color) calc(var(--eone-callout-border-alpha) * 100%), transparent);
-  border-radius: var(--radius-m);
-  padding: 0;
+  background: color-mix(in srgb, var(--callout-color) calc(var(--margin-callout-bg-alpha) * 100%), transparent);
+  border: var(--callout-border-width) solid color-mix(in srgb, var(--callout-color) calc(var(--margin-callout-border-alpha) * 100%), transparent);
+  border-radius: var(--callout-radius);
+  padding: var(--callout-padding);
   box-shadow: none;
 }
 
@@ -1246,14 +1294,14 @@ blockquote,
   [data-callout="missing"],
   [data-callout="bug"]
 ) {
-  background: color-mix(in srgb, var(--callout-color) calc(var(--eone-callout-emphasis-bg-alpha) * 100%), transparent);
-  border-inline-start: 3px solid color-mix(in srgb, var(--callout-color) calc(var(--eone-callout-emphasis-bar-alpha) * 100%), transparent);
+  background: color-mix(in srgb, var(--callout-color) calc(var(--margin-callout-emphasis-bg-alpha) * 100%), transparent);
+  border-inline-start: 3px solid color-mix(in srgb, var(--callout-color) calc(var(--margin-callout-emphasis-bar-alpha) * 100%), transparent);
 }
 
 /* Keep quote callouts quieter and harmonized with standard blockquotes. */
 .callout:is([data-callout="quote"], [data-callout="cite"]) {
-  background: color-mix(in srgb, var(--callout-color) calc(var(--eone-callout-quote-bg-alpha) * 100%), transparent);
-  border-inline-start: 3px solid var(--eone-quote-border);
+  background: color-mix(in srgb, var(--callout-color) calc(var(--margin-callout-quote-bg-alpha) * 100%), transparent);
+  border-inline-start: 3px solid var(--margin-quote-border);
 }
 
 /* Disable Obsidian's widget hover shadow and preserve vertical breathing room
@@ -1263,13 +1311,13 @@ blockquote,
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .cm-callout {
-  margin-block: var(--eone-tag-callout-gap);
+  margin-block: var(--margin-tag-callout-gap);
 }
 
 .callout-title {
   color: var(--callout-color);
   background: transparent;
-  padding: 0.37em 0.85em;
+  padding: var(--callout-title-padding);
   font-weight: 700;
   font-size: 1.06em;
   letter-spacing: 0.01em;
@@ -1282,7 +1330,7 @@ blockquote,
 
 .callout-content {
   color: var(--text-normal);
-  padding: 0 0.9em 0.39em;
+  padding: var(--callout-content-padding);
 }
 
 .callout-content > :first-child {
@@ -1343,10 +1391,10 @@ blockquote,
 .hover-popover,
 .notice {
   color: var(--text-normal);
-  background: var(--background-primary-alt);
+  background: var(--modal-background);
   border: 1px solid var(--background-modifier-border);
   border-radius: var(--modal-radius);
-  box-shadow: 0 8px 24px var(--eone-shadow);
+  box-shadow: 0 8px 24px var(--margin-shadow);
 }
 
 .modal-bg {
@@ -1362,7 +1410,7 @@ blockquote,
 .menu-item {
   color: var(--text-muted);
   border-radius: var(--radius-s);
-  transition: color var(--eone-transition-fast), background-color var(--eone-transition-medium);
+  transition: color var(--margin-transition-fast), background-color var(--margin-transition-medium);
 }
 
 .suggestion-item:hover,
@@ -1374,7 +1422,7 @@ blockquote,
 .suggestion-item.is-selected,
 .menu-item.selected {
   color: var(--text-normal);
-  background: var(--eone-bg-active);
+  background: var(--margin-bg-active);
 }
 
 input[type="text"],
@@ -1390,7 +1438,7 @@ select,
   background-color: var(--background-modifier-form-field);
   border-color: var(--background-modifier-border);
   box-shadow: none;
-  transition: background-color var(--eone-transition-medium), border-color var(--eone-transition-fast);
+  transition: background-color var(--margin-transition-medium), border-color var(--margin-transition-fast);
 }
 
 input:focus,
@@ -1414,7 +1462,7 @@ input.metadata-property-key-input:focus-visible {
 
 button,
 .clickable-icon {
-  transition: color var(--eone-transition-fast), background-color var(--eone-transition-medium), border-color var(--eone-transition-fast), opacity var(--eone-transition-fast);
+  transition: color var(--margin-transition-fast), background-color var(--margin-transition-medium), border-color var(--margin-transition-fast), opacity var(--margin-transition-fast);
 }
 
 .checkbox-container,
@@ -1422,7 +1470,7 @@ button,
 .collapse-icon svg,
 .tree-item-icon svg {
   transition-duration: 210ms;
-  transition-timing-function: var(--eone-ease-out);
+  transition-timing-function: var(--margin-ease-out);
 }
 
 /* Claudian owns its button surfaces and interaction states; generic button
@@ -1454,21 +1502,21 @@ button.clickable-icon:not(.mod-cta) {
   color: var(--icon-color);
   background: transparent;
   border-color: transparent;
-  border-radius: var(--eone-hover-radius);
+  border-radius: var(--margin-hover-radius);
   box-shadow: none;
 }
 
 .clickable-icon:hover,
 button.clickable-icon:not(.mod-cta):hover {
   color: var(--icon-color-hover);
-  background: var(--eone-icon-button-hover);
+  background: var(--margin-icon-button-hover);
   border-color: transparent;
 }
 
 .clickable-icon:is(.is-active, .mod-active, [aria-pressed="true"]),
 button.clickable-icon:not(.mod-cta):is(.is-active, .mod-active, [aria-pressed="true"]) {
   color: var(--icon-color-active);
-  background: var(--eone-bg-active);
+  background: var(--margin-bg-active);
 }
 
 .clickable-icon svg,
@@ -1504,15 +1552,15 @@ button.mod-cta:hover {
   width: 100%;
   height: 38px;
   padding-inline: 38px 12px;
-  background: var(--eone-settings-input-bg);
-  border: 1px solid var(--eone-settings-control-border);
-  border-radius: calc(var(--eone-radius) + 4px);
+  background: var(--margin-settings-input-bg);
+  border: 1px solid var(--margin-settings-control-border);
+  border-radius: var(--radius-l);
   box-shadow: none;
 }
 
 .modal.mod-community-modal .community-modal-search .search-input-container input:is(:focus, :focus-visible) {
   outline: none;
-  border-color: var(--eone-settings-picker-border);
+  border-color: var(--margin-settings-picker-border);
   box-shadow: none;
 }
 
@@ -1527,17 +1575,17 @@ button.mod-cta:hover {
 }
 
 .modal.mod-community-modal .community-modal-search-results .community-item {
-  background: var(--eone-settings-input-bg);
+  background: var(--margin-settings-input-bg);
 }
 
 .modal.mod-community-modal .community-modal-search-results .community-item:hover {
-  background: var(--eone-settings-option-hover);
+  background: var(--margin-settings-option-hover);
 }
 
 /* Plugin settings tab strips are navigation, not generic raised buttons. */
 .modal.mod-settings :is([role="tablist"], [class$="-tabs"], [class*="-tabs "]) {
   gap: 4px;
-  border-bottom-color: var(--eone-settings-divider);
+  border-bottom-color: var(--margin-settings-divider);
 }
 
 .modal.mod-settings :is([role="tablist"], [class$="-tabs"], [class*="-tabs "]) > :is(button, [role="tab"], .image-converter-tab) {
@@ -1546,13 +1594,13 @@ button.mod-cta:hover {
   color: var(--text-muted);
   background: transparent;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--margin-hover-radius);
   box-shadow: none;
 }
 
 .modal.mod-settings :is([role="tablist"], [class$="-tabs"], [class*="-tabs "]) > :is(button, [role="tab"], .image-converter-tab):hover {
   color: var(--text-normal);
-  background: var(--eone-settings-option-hover);
+  background: var(--margin-settings-option-hover);
   border-bottom-color: transparent;
   box-shadow: none;
 }
@@ -1560,58 +1608,59 @@ button.mod-cta:hover {
 .modal.mod-settings :is([role="tablist"], [class$="-tabs"], [class*="-tabs "]) > :is(button, [role="tab"], .image-converter-tab):is(.active, .is-active, .claudian-settings-tab--active, .image-converter-tab-active, [aria-selected="true"]),
 .modal.mod-settings :is([role="tablist"], [class$="-tabs"], [class*="-tabs "]) > :is(button, [role="tab"], .image-converter-tab):is(.active, .is-active, .claudian-settings-tab--active, .image-converter-tab-active, [aria-selected="true"]):hover {
   color: var(--text-normal);
-  background: var(--eone-settings-nav-active);
+  background: var(--margin-settings-nav-active);
   border-color: transparent;
   box-shadow: none;
 }
 
-/* Keep the desktop settings view spacious, flat, and easy to scan. */
-.modal.mod-settings {
+/* Keep the desktop settings view spacious, flat, and easy to scan without
+   disrupting mobile full-screen navigation and touch targets. */
+body:not(.is-phone) .modal.mod-settings {
   --font-ui-smaller: 13px;
   --font-ui-small: 14px;
   --font-ui-medium: 16px;
   --font-ui-large: 21px;
   color: var(--text-normal);
-  background: var(--eone-settings-bg);
+  background: var(--margin-settings-bg);
   overflow: hidden;
 }
 
-.modal.mod-settings .modal-content,
-.modal.mod-settings .vertical-tabs-container,
-.modal.mod-settings .vertical-tab-content-container {
+body:not(.is-phone) .modal.mod-settings .modal-content,
+body:not(.is-phone) .modal.mod-settings .vertical-tabs-container,
+body:not(.is-phone) .modal.mod-settings .vertical-tab-content-container {
   height: 100%;
-  background: var(--eone-settings-bg);
+  background: var(--margin-settings-bg);
 }
 
-.modal.mod-settings .modal-content,
-.modal.mod-settings .vertical-tab-content-container {
+body:not(.is-phone) .modal.mod-settings .modal-content,
+body:not(.is-phone) .modal.mod-settings .vertical-tab-content-container {
   padding: 0;
 }
 
-.modal.mod-settings .vertical-tabs-container {
+body:not(.is-phone) .modal.mod-settings .vertical-tabs-container {
   gap: 0;
 }
 
-.modal.mod-settings .vertical-tab-header {
-  flex: 0 0 var(--eone-settings-nav-width);
-  width: var(--eone-settings-nav-width);
+body:not(.is-phone) .modal.mod-settings .vertical-tab-header {
+  flex: 0 0 var(--margin-settings-nav-width);
+  width: var(--margin-settings-nav-width);
   padding: 12px 0 18px 10px;
-  background: var(--eone-settings-nav-bg);
-  border-right: 1px solid var(--eone-settings-divider);
+  background: var(--margin-settings-nav-bg);
+  border-right: 1px solid var(--margin-settings-divider);
 }
 
-.modal.mod-settings .vertical-tab-header > :is(.setting-search-container, .vertical-tab-header-group) {
+body:not(.is-phone) .modal.mod-settings .vertical-tab-header > :is(.setting-search-container, .vertical-tab-header-group) {
   margin-right: 10px;
 }
 
 /* The header already provides the modal's top inset. Obsidian's nested search
    wrapper adds a second one, which otherwise pushes the search below the
    secondary-page titlebar. */
-.modal.mod-settings .vertical-tab-header .setting-search-container {
+body:not(.is-phone) .modal.mod-settings .vertical-tab-header .setting-search-container {
   padding-top: 0;
 }
 
-.modal.mod-settings .vertical-tab-header .search-input-container {
+body:not(.is-phone) .modal.mod-settings .vertical-tab-header .search-input-container {
   box-sizing: border-box;
   width: 100%;
   height: 34px;
@@ -1619,53 +1668,53 @@ button.mod-cta:hover {
   padding: 0;
 }
 
-.modal.mod-settings .vertical-tab-header .search-input-container input {
+body:not(.is-phone) .modal.mod-settings .vertical-tab-header .search-input-container input {
   box-sizing: border-box;
   width: 100%;
   height: 34px;
   padding-inline: 36px 10px;
-  background: var(--eone-settings-input-bg);
+  background: var(--margin-settings-input-bg);
   border: 1px solid var(--background-modifier-border);
-  border-radius: calc(var(--eone-radius) + 4px);
+  border-radius: var(--radius-l);
   line-height: 34px;
 }
 
-.modal.mod-settings .vertical-tab-header .search-input-container input:focus,
-.modal.mod-settings .vertical-tab-header .search-input-container input:focus-visible {
-  border-color: var(--eone-settings-control-border);
+body:not(.is-phone) .modal.mod-settings .vertical-tab-header .search-input-container input:focus,
+body:not(.is-phone) .modal.mod-settings .vertical-tab-header .search-input-container input:focus-visible {
+  border-color: var(--margin-settings-control-border);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--text-normal) 6%, transparent);
 }
 
 /* Setting values use one quiet field boundary; avoid the global accent focus ring. */
 .modal.mod-settings .setting-item-control input:is([type="text"], [type="email"], [type="password"], [type="number"]),
 .modal.mod-settings .setting-item-control textarea {
-  background: var(--eone-settings-input-bg);
-  border: 1px solid var(--eone-settings-control-border);
+  background: var(--margin-settings-input-bg);
+  border: 1px solid var(--margin-settings-control-border);
   box-shadow: none;
 }
 
 .modal.mod-settings .setting-item-control input:is([type="text"], [type="email"], [type="password"], [type="number"]):is(:focus, :focus-visible),
 .modal.mod-settings .setting-item-control textarea:is(:focus, :focus-visible) {
   outline: none;
-  border-color: var(--eone-settings-picker-border);
+  border-color: var(--margin-settings-picker-border);
   box-shadow: none;
 }
 
-.modal.mod-settings .vertical-tab-header .search-input-container::before {
+body:not(.is-phone) .modal.mod-settings .vertical-tab-header .search-input-container::before {
   top: 50%;
   left: 10px;
   transform: translateY(-50%);
 }
 
-.modal.mod-settings .vertical-tab-header-group {
+body:not(.is-phone) .modal.mod-settings .vertical-tab-header-group {
   padding: 0;
 }
 
-.modal.mod-settings .vertical-tab-header-group + .vertical-tab-header-group {
+body:not(.is-phone) .modal.mod-settings .vertical-tab-header-group + .vertical-tab-header-group {
   margin-top: 12px;
 }
 
-.modal.mod-settings .vertical-tab-header-group-title {
+body:not(.is-phone) .modal.mod-settings .vertical-tab-header-group-title {
   margin: 0 8px 4px;
   padding: 0;
   color: var(--text-faint);
@@ -1673,7 +1722,7 @@ button.mod-cta:hover {
   font-weight: 520;
 }
 
-.modal.mod-settings .vertical-tab-nav-item {
+body:not(.is-phone) .modal.mod-settings .vertical-tab-nav-item {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1684,12 +1733,12 @@ button.mod-cta:hover {
   padding: 0 9px;
   color: var(--text-muted);
   font-size: 15px;
-  border-radius: calc(var(--eone-radius) + 3px);
+  border-radius: var(--margin-radius-control);
   cursor: pointer;
-  transition: color var(--eone-transition-fast), background-color var(--eone-transition-medium);
+  transition: color var(--margin-transition-fast), background-color var(--margin-transition-medium);
 }
 
-.modal.mod-settings .vertical-tab-nav-item-icon {
+body:not(.is-phone) .modal.mod-settings .vertical-tab-nav-item-icon {
   display: flex;
   flex: 0 0 18px;
   align-items: center;
@@ -1699,27 +1748,27 @@ button.mod-cta:hover {
   margin: 0;
 }
 
-.modal.mod-settings .vertical-tab-nav-item-icon svg {
+body:not(.is-phone) .modal.mod-settings .vertical-tab-nav-item-icon svg {
   display: block;
   width: 18px;
   height: 18px;
 }
 
-.modal.mod-settings .vertical-tab-nav-item-title {
+body:not(.is-phone) .modal.mod-settings .vertical-tab-nav-item-title {
   display: flex;
   align-items: center;
   min-width: 0;
   line-height: 1.15;
 }
 
-.modal.mod-settings .vertical-tab-nav-item:hover {
+body:not(.is-phone) .modal.mod-settings .vertical-tab-nav-item:hover {
   color: var(--text-normal);
-  background: var(--eone-settings-option-hover);
+  background: var(--margin-settings-option-hover);
 }
 
-.modal.mod-settings .vertical-tab-nav-item.is-active {
+body:not(.is-phone) .modal.mod-settings .vertical-tab-nav-item.is-active {
   color: var(--text-normal);
-  background: var(--eone-settings-nav-active);
+  background: var(--margin-settings-nav-active);
   font-weight: 650;
 }
 
@@ -1727,15 +1776,15 @@ button.mod-cta:hover {
    and matched setting rows. Restore the native nesting after the shared nav
    item rule above so child labels align with the tab label instead of its
    icon, while keeping matches legible in both color schemes. */
-.modal.mod-settings .setting-search-results {
+body:not(.is-phone) .modal.mod-settings .setting-search-results {
   gap: var(--size-4-3);
 }
 
-.modal.mod-settings .setting-search-results :is(.setting-search-result-tab, .setting-search-result-item) {
+body:not(.is-phone) .modal.mod-settings .setting-search-results :is(.setting-search-result-tab, .setting-search-result-item) {
   color: var(--text-normal);
 }
 
-.modal.mod-settings .setting-search-results .setting-search-result-item {
+body:not(.is-phone) .modal.mod-settings .setting-search-results .setting-search-result-item {
   box-sizing: border-box;
   height: 25px;
   min-height: 25px;
@@ -1745,65 +1794,65 @@ button.mod-cta:hover {
   font-size: var(--font-ui-small);
 }
 
-.modal.mod-settings .setting-search-results .suggestion-highlight {
+body:not(.is-phone) .modal.mod-settings .setting-search-results .suggestion-highlight {
   color: var(--text-normal);
   font-weight: 700;
 }
 
-.modal.mod-settings .vertical-tab-content {
+body:not(.is-phone) .modal.mod-settings .vertical-tab-content {
   max-width: none;
   padding: 40px clamp(30px, 3.5vw, 52px) 60px;
-  background: var(--eone-settings-bg);
+  background: var(--margin-settings-bg);
   scrollbar-gutter: stable;
 }
 
 /* Obsidian opens navigable settings in a nested setting page. Give the
    titlebar and its content one shared inset so every native subpage (fonts,
    snippets, hotkeys, etc.) stays on the same grid. */
-.modal.mod-settings .setting-page {
-  --eone-setting-page-inset: clamp(24px, 3.5vw, 52px);
-  --eone-setting-titlebar-inset: clamp(10px, 1.2vw, 18px);
-  --eone-setting-titlebar-height: 70px;
+body:not(.is-phone) .modal.mod-settings .setting-page {
+  --margin-setting-page-inset: clamp(24px, 3.5vw, 52px);
+  --margin-setting-titlebar-inset: clamp(10px, 1.2vw, 18px);
+  --margin-setting-titlebar-height: 70px;
 }
 
-.modal.mod-settings .setting-page.vertical-tab-content {
+body:not(.is-phone) .modal.mod-settings .setting-page.vertical-tab-content {
   padding: 0 0 44px;
 }
 
-.modal.mod-settings .setting-page.vertical-tab-content > .setting-page-titlebar {
+body:not(.is-phone) .modal.mod-settings .setting-page.vertical-tab-content > .setting-page-titlebar {
   box-sizing: border-box;
-  height: var(--eone-setting-titlebar-height);
-  min-height: var(--eone-setting-titlebar-height);
-  padding: 0 var(--eone-setting-page-inset);
-  padding-inline-start: var(--eone-setting-titlebar-inset);
-  background: var(--eone-settings-bg);
+  height: var(--margin-setting-titlebar-height);
+  min-height: var(--margin-setting-titlebar-height);
+  padding: 0 var(--margin-setting-page-inset);
+  padding-inline-start: var(--margin-setting-titlebar-inset);
+  background: var(--margin-settings-bg);
   box-shadow: none;
 }
 
-.modal.mod-settings .setting-page.vertical-tab-content > .setting-page-content {
+body:not(.is-phone) .modal.mod-settings .setting-page.vertical-tab-content > .setting-page-content {
   margin-top: 0;
   padding-top: 12px;
-  padding-inline: var(--eone-setting-page-inset);
+  padding-inline: var(--margin-setting-page-inset);
 }
 
-.modal.mod-settings .setting-page .setting-page-desc {
+body:not(.is-phone) .modal.mod-settings .setting-page .setting-page-desc {
   margin: 0;
   padding: 8px 0 14px;
   line-height: 1.55;
 }
 
-.modal.mod-settings .setting-page .setting-group {
+body:not(.is-phone) .modal.mod-settings .setting-page .setting-group {
   max-width: none;
 }
 
-.modal.mod-settings .setting-page .setting-group > .setting-item.setting-item-heading {
+body:not(.is-phone) .modal.mod-settings .setting-page .setting-group > .setting-item.setting-item-heading {
   justify-content: flex-end;
   min-height: 32px;
   margin: 0 0 8px;
   padding: 0;
 }
 
-.modal.mod-settings .setting-page .setting-group > .setting-item.setting-item-heading .setting-item-control {
+body:not(.is-phone) .modal.mod-settings .setting-page .setting-group > .setting-item.setting-item-heading .setting-item-control {
   flex: 0 0 auto;
   margin-left: auto;
 }
@@ -1844,20 +1893,20 @@ button.mod-cta:hover {
   width: 100%;
   height: 38px;
   padding-inline: 38px 12px;
-  background: var(--eone-settings-input-bg);
-  border: 1px solid var(--eone-settings-control-border);
-  border-radius: calc(var(--eone-radius) + 4px);
+  background: var(--margin-settings-input-bg);
+  border: 1px solid var(--margin-settings-control-border);
+  border-radius: var(--radius-l);
   box-shadow: none;
 }
 
 .modal.mod-settings .setting-group-search .search-input-container input:is(:focus, :focus-visible) {
   outline: none;
-  border-color: var(--eone-settings-picker-border);
+  border-color: var(--margin-settings-picker-border);
   box-shadow: none;
 }
 
 .modal.mod-settings .setting-page .setting-group-search:focus-visible {
-  outline: 1px solid var(--eone-settings-picker-border);
+  outline: 1px solid var(--margin-settings-picker-border);
   outline-offset: 2px;
 }
 
@@ -1869,7 +1918,7 @@ button.mod-cta:hover {
    neutral selected and hover states used throughout the settings sidebar. */
 .modal.mod-settings .setting-group-filter {
   cursor: pointer;
-  transition: color var(--eone-transition-fast), background-color var(--eone-transition-medium), border-color var(--eone-transition-fast);
+  transition: color var(--margin-transition-fast), background-color var(--margin-transition-medium), border-color var(--margin-transition-fast);
 }
 
 .modal.mod-settings .setting-group-filter:hover {
@@ -1881,12 +1930,12 @@ button.mod-cta:hover {
 .modal.mod-settings .setting-group-filter.is-active,
 .modal.mod-settings .setting-group-filter.is-active:hover {
   color: var(--text-normal);
-  background-color: var(--eone-settings-nav-active);
+  background-color: var(--margin-settings-nav-active);
   border-color: transparent;
 }
 
 .modal.mod-settings .setting-group-filter:focus-visible {
-  outline: 1px solid var(--eone-settings-picker-border);
+  outline: 1px solid var(--margin-settings-picker-border);
   outline-offset: 2px;
 }
 
@@ -1928,7 +1977,7 @@ button.mod-cta:hover {
   box-shadow: none;
 }
 
-.modal.mod-settings .vertical-tab-nav-item,
+body:not(.is-phone) .modal.mod-settings .vertical-tab-nav-item,
 .modal.mod-settings .setting-item-name {
   line-height: 1.45;
 }
@@ -1945,10 +1994,10 @@ button.mod-cta:hover {
 
 .modal.mod-settings .setting-item {
   min-height: 64px;
-  padding: var(--eone-settings-row-padding) 0;
+  padding: var(--margin-settings-row-padding) 0;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--eone-settings-divider);
+  border-bottom: 1px solid var(--margin-settings-divider);
   border-radius: 0;
   box-shadow: none;
 }
@@ -1999,7 +2048,7 @@ button.mod-cta:hover {
 .modal.mod-settings .claudian-settings .claudian-settings-group,
 .modal.mod-settings .claudian-settings .claudian-settings-general > .setting-item:not(.setting-item-heading) {
   margin: 0 0 var(--size-4-5);
-  border: 1px solid var(--eone-settings-control-border);
+  border: 1px solid var(--margin-settings-control-border);
   border-radius: var(--radius-l);
 }
 
@@ -2010,7 +2059,7 @@ button.mod-cta:hover {
 
 .modal.mod-settings .claudian-settings .claudian-settings-group > .setting-item.setting-item-heading {
   margin: 0;
-  border-bottom: 1px solid var(--eone-settings-divider);
+  border-bottom: 1px solid var(--margin-settings-divider);
 }
 
 .modal.mod-settings .claudian-settings .claudian-settings-group-body {
@@ -2051,7 +2100,7 @@ button.mod-cta:hover {
 }
 
 .modal.mod-settings .checkbox-container.is-enabled {
-  background-color: var(--eone-settings-toggle-active);
+  background-color: var(--margin-settings-toggle-active);
 }
 
 /* Dropdowns read as plain values until the pointer reaches them. */
@@ -2066,7 +2115,7 @@ button.mod-cta:hover {
   color: var(--text-normal);
   background-color: transparent;
   border-color: transparent;
-  border-radius: calc(var(--eone-radius) + 3px);
+  border-radius: var(--margin-radius-control);
   box-shadow: none;
   cursor: pointer;
 }
@@ -2088,7 +2137,7 @@ button.mod-cta:hover {
 }
 
 .modal.mod-settings :is(select, .dropdown):hover {
-  background-color: var(--eone-settings-picker-hover);
+  background-color: var(--margin-settings-picker-hover);
   border-color: transparent;
   box-shadow: none;
 }
@@ -2099,7 +2148,7 @@ button.mod-cta:hover {
 }
 
 .modal.mod-settings :is(select, .dropdown):focus-visible {
-  background-color: var(--eone-settings-picker-hover);
+  background-color: var(--margin-settings-picker-hover);
   border-color: var(--background-modifier-border-focus);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--interactive-accent) 10%, transparent);
   outline: none;
@@ -2107,13 +2156,13 @@ button.mod-cta:hover {
 
 .modal.mod-settings :is(select, .dropdown) option {
   color: var(--text-normal);
-  background: var(--eone-settings-bg);
+  background: var(--margin-settings-bg);
 }
 
 .modal.mod-settings :is(select, .dropdown) option:hover,
 .modal.mod-settings :is(select, .dropdown):not(:hover) option:focus-visible {
   color: var(--text-normal);
-  background: var(--eone-settings-picker-hover);
+  background: var(--margin-settings-picker-hover);
 }
 
 .modal.mod-settings :is(select, .dropdown) option:checked {
@@ -2148,10 +2197,10 @@ button.mod-cta:hover {
     margin-block: 6px;
     padding: 6px;
     color: var(--text-normal);
-    background: var(--eone-settings-bg);
-    border: 1px solid var(--eone-settings-picker-border);
-    border-radius: calc(var(--eone-radius) + 6px);
-    box-shadow: 0 10px 28px var(--eone-shadow);
+    background: var(--margin-settings-bg);
+    border: 1px solid var(--margin-settings-picker-border);
+    border-radius: var(--margin-radius-picker);
+    box-shadow: 0 10px 28px var(--margin-shadow);
   }
 
   .modal.mod-settings select.dropdown option {
@@ -2162,7 +2211,7 @@ button.mod-cta:hover {
     padding: 9px 12px;
     color: var(--text-normal);
     background: transparent;
-    border-radius: calc(var(--eone-radius) + 2px);
+    border-radius: var(--margin-hover-radius);
     font-weight: 400;
     cursor: pointer;
   }
@@ -2170,7 +2219,7 @@ button.mod-cta:hover {
   .modal.mod-settings select.dropdown option:hover,
   .modal.mod-settings select.dropdown:not(:hover) option:focus-visible {
     color: var(--text-normal);
-    background: var(--eone-settings-picker-hover);
+    background: var(--margin-settings-picker-hover);
     outline: none;
   }
 
@@ -2182,13 +2231,13 @@ button.mod-cta:hover {
 
   .modal.mod-settings select.dropdown option:checked:hover,
   .modal.mod-settings select.dropdown:not(:hover) option:checked:focus-visible {
-    background: var(--eone-settings-picker-hover);
+    background: var(--margin-settings-picker-hover);
   }
 
   .modal.mod-settings select.dropdown option::checkmark {
     order: 2;
     margin-left: auto;
-    color: var(--eone-settings-checkmark);
+    color: var(--margin-settings-checkmark);
   }
 
   .modal.mod-settings select.dropdown::picker-icon {
@@ -2202,7 +2251,7 @@ button.mod-cta:hover {
     border-width: 0 1.5px 1.5px 0;
     rotate: 45deg;
     translate: 0 -2px;
-    transition: color var(--eone-transition-fast);
+    transition: color var(--margin-transition-fast);
   }
 
   .modal.mod-settings select.dropdown:open::picker-icon {
@@ -2216,32 +2265,32 @@ button.mod-cta:hover {
   color: var(--text-normal);
   background: transparent;
   border-color: transparent;
-  border-radius: calc(var(--eone-radius) + 3px);
+  border-radius: var(--margin-radius-control);
   box-shadow: none;
   font-weight: 400;
 }
 
 .modal.mod-settings .setting-item-control > button:not(.clickable-icon, .mod-warning, .dropdown, [aria-haspopup]):hover {
-  background: var(--eone-settings-picker-hover);
-  border-color: var(--eone-settings-button-border);
-  box-shadow: var(--eone-settings-button-shadow);
+  background: var(--margin-settings-picker-hover);
+  border-color: var(--margin-settings-button-border);
+  box-shadow: var(--margin-settings-button-shadow);
 }
 
-.modal.mod-settings .modal-close-button {
+body:not(.is-phone) .modal.mod-settings .modal-close-button {
   top: 20px;
   right: 20px;
 }
 
 @media (max-width: 900px) {
-  .modal.mod-settings {
-    --eone-settings-nav-width: 210px;
+  body:not(.is-phone) .modal.mod-settings {
+    --margin-settings-nav-width: 210px;
   }
 
-  .modal.mod-settings .vertical-tab-content {
+  body:not(.is-phone) .modal.mod-settings .vertical-tab-content {
     padding-inline: 28px;
   }
 
-  .modal.mod-settings .setting-item-info {
+  body:not(.is-phone) .modal.mod-settings .setting-item-info {
     padding-right: 20px;
   }
 }
@@ -2264,11 +2313,11 @@ button.mod-cta:hover {
 /* Keep the global status bar aligned with the central workspace, not the app window. */
 @supports (anchor-name: --x) {
   .workspace-split.mod-root {
-    anchor-name: --eone-editor-workspace;
+    anchor-name: --margin-editor-workspace;
   }
 
   .status-bar {
-    position-anchor: --eone-editor-workspace;
+    position-anchor: --margin-editor-workspace;
     right: anchor(right);
   }
 }
@@ -2278,7 +2327,7 @@ button.mod-cta:hover {
 }
 
 .tooltip {
-  color: var(--eone-tooltip-color);
+  color: var(--margin-tooltip-color);
   background: var(--background-modifier-message);
   border-radius: var(--radius-s);
   box-shadow: none;
@@ -2393,17 +2442,17 @@ button.mod-cta:hover {
    settings navigation instead of introducing raised cards and accent glows. */
 .modal.mod-settings .image-converter-preset-card {
   background: transparent;
-  border: 1px solid var(--eone-settings-divider);
-  border-radius: calc(var(--eone-radius) + 4px);
+  border: 1px solid var(--margin-settings-divider);
+  border-radius: var(--radius-l);
   box-shadow: none;
   transition:
-    background-color var(--eone-transition-fast),
-    border-color var(--eone-transition-fast);
+    background-color var(--margin-transition-fast),
+    border-color var(--margin-transition-fast);
 }
 
 .modal.mod-settings .image-converter-preset-card:hover {
-  background: var(--eone-settings-option-hover);
-  border-color: var(--eone-settings-divider);
+  background: var(--margin-settings-option-hover);
+  border-color: var(--margin-settings-divider);
   box-shadow: none;
 }
 
@@ -2413,7 +2462,7 @@ button.mod-cta:hover {
 
 .modal.mod-settings .image-converter-preset-card.image-converter-active-preset,
 .modal.mod-settings .image-converter-preset-card.image-converter-active-preset:hover {
-  background: var(--eone-settings-nav-active);
+  background: var(--margin-settings-nav-active);
   border-color: transparent;
   box-shadow: none;
 }
@@ -2426,15 +2475,15 @@ button.mod-cta:hover {
   --nn-theme-nav-separator-opacity: 0.12;
   --nn-theme-file-border-radius: var(--radius-m);
   --nn-theme-header-button-icon-color: var(--icon-color);
-  --nn-theme-header-button-active-bg: var(--eone-bg-active);
+  --nn-theme-header-button-active-bg: var(--margin-bg-active);
   --nn-theme-header-button-active-icon-color: var(--icon-color);
   --nn-theme-header-button-disabled-icon-color: var(--icon-color);
-  --nn-theme-navitem-border-radius: var(--eone-hover-radius);
-  --nn-theme-navitem-hover-bg: var(--eone-nav-item-hover);
-  --nn-theme-navitem-selected-bg: var(--eone-nav-item-active);
-  --nn-theme-navitem-selected-inactive-bg: var(--eone-nav-item-active);
-  --nn-theme-file-selected-bg: var(--eone-nav-item-active);
-  --nn-theme-file-selected-inactive-bg: var(--eone-nav-item-active);
+  --nn-theme-navitem-border-radius: var(--margin-hover-radius);
+  --nn-theme-navitem-hover-bg: var(--margin-nav-item-hover);
+  --nn-theme-navitem-selected-bg: var(--margin-nav-item-active);
+  --nn-theme-navitem-selected-inactive-bg: var(--margin-nav-item-active);
+  --nn-theme-file-selected-bg: var(--margin-nav-item-active);
+  --nn-theme-file-selected-inactive-bg: var(--margin-nav-item-active);
   --nn-theme-file-tag-color: var(--text-accent);
   --nn-theme-file-tag-border-color: color-mix(in srgb, var(--interactive-accent) 24%, transparent);
   --nn-theme-file-tag-bg: color-mix(in srgb, var(--interactive-accent) 7.5%, transparent);
@@ -2462,20 +2511,20 @@ button.mod-cta:hover {
 }
 
 .notebook-navigator .nn-navitem.nn-selected::after {
-  background-color: var(--eone-nav-item-active);
+  background-color: var(--margin-nav-item-active);
   box-shadow: none;
 }
 
 .notebook-navigator button.nn-icon-button:not(:disabled) {
   color: var(--nn-theme-header-button-icon-color);
   background-color: transparent;
-  border-radius: var(--eone-hover-radius);
+  border-radius: var(--margin-hover-radius);
   opacity: 1;
 }
 
 .notebook-navigator button.nn-icon-button:not(:disabled):hover {
   color: var(--icon-color-hover);
-  background-color: var(--eone-icon-button-hover);
+  background-color: var(--margin-icon-button-hover);
   box-shadow: none;
 }
 
@@ -2487,7 +2536,7 @@ button.mod-cta:hover {
 
 .notebook-navigator button.nn-list-group-header-collapse-button:is(:hover, :focus-visible) {
   color: var(--text-normal);
-  background-color: var(--eone-icon-button-hover);
+  background-color: var(--margin-icon-button-hover);
 }
 
 /* The generic button chip style above outranks the plugin's transparent
@@ -2524,18 +2573,18 @@ button.mod-cta:hover {
 /* Obsidian adds a large bottom padding to generic view-content panels. Claudian
    uses that same element as its flex root, so remove only the host padding. */
 .workspace-leaf-content .view-content.claudian-container {
-  --eone-claudian-edge-gap: 18px;
-  --eone-claudian-message-end-gap: 10px;
-  --eone-claudian-composer-start-gap: 14px;
-  --eone-claudian-composer-end-gap: 14px;
-  --eone-claudian-bottom-gap: calc(var(--eone-claudian-composer-end-gap) / 2);
+  --margin-claudian-edge-gap: 18px;
+  --margin-claudian-message-end-gap: 10px;
+  --margin-claudian-composer-start-gap: 14px;
+  --margin-claudian-composer-end-gap: 14px;
+  --margin-claudian-bottom-gap: calc(var(--margin-claudian-composer-end-gap) / 2);
   box-sizing: border-box;
   padding: 14px 0 0;
   overflow: hidden;
-  font-size: var(--eone-claudian-font-size);
+  font-size: var(--margin-claudian-font-size);
 }
 
-body.eone-claudian-follow-editor-font-size .workspace-leaf-content .view-content.claudian-container {
+body.margin-claudian-follow-editor-font-size .workspace-leaf-content .view-content.claudian-container {
   font-size: var(--font-text-size);
 }
 
@@ -2571,22 +2620,22 @@ body.eone-claudian-follow-editor-font-size .workspace-leaf-content .view-content
 
 /* Keep right-aligned user messages off the view edge and aligned with the composer. */
 .claudian-container .claudian-message-user {
-  margin-inline-end: var(--eone-claudian-message-end-gap);
-  max-width: calc(95% - var(--eone-claudian-message-end-gap));
+  margin-inline-end: var(--margin-claudian-message-end-gap);
+  max-width: calc(95% - var(--margin-claudian-message-end-gap));
 }
 
 /* Align the conversation badges and composer on one inset baseline. */
 .claudian-container .claudian-input-container {
   box-sizing: border-box;
-  padding-inline-start: var(--eone-claudian-composer-start-gap);
-  padding-inline-end: var(--eone-claudian-composer-end-gap);
+  padding-inline-start: var(--margin-claudian-composer-start-gap);
+  padding-inline-end: var(--margin-claudian-composer-end-gap);
 }
 
 /* Match @ candidates to the composer inset; preserve inline-editor positioning. */
 .claudian-container .claudian-input-container > .claudian-composer-dropdown:not(.claudian-composer-dropdown--fixed),
 .claudian-container .claudian-input-container > .claudian-mention-dropdown:not(.claudian-mention-dropdown-fixed) {
-  inset-inline-start: var(--eone-claudian-composer-start-gap);
-  inset-inline-end: var(--eone-claudian-composer-end-gap);
+  inset-inline-start: var(--margin-claudian-composer-start-gap);
+  inset-inline-end: var(--margin-claudian-composer-end-gap);
 }
 
 /* Explicit popup surfaces also cover menus mounted outside the plugin pane. */
@@ -2596,16 +2645,16 @@ body.theme-light :is(
   .claudian-model-dropdown,
   .claudian-resume-dropdown
 ) {
-  background-color: var(--eone-plugin-menu-bg);
-  border-color: var(--eone-plugin-menu-border);
-  box-shadow: var(--eone-plugin-menu-shadow);
+  background-color: var(--margin-plugin-menu-bg);
+  border-color: var(--margin-plugin-menu-border);
+  box-shadow: var(--margin-plugin-menu-shadow);
 }
 
 /* Keep the absolutely positioned conversation history aligned with the
    composer instead of allowing it to span the full Claudian view. */
 .claudian-container .claudian-history-menu {
-  inset-inline-start: var(--eone-claudian-composer-start-gap);
-  inset-inline-end: var(--eone-claudian-composer-end-gap);
+  inset-inline-start: var(--margin-claudian-composer-start-gap);
+  inset-inline-end: var(--margin-claudian-composer-end-gap);
 }
 
 /* History-row actions are icon controls, not raised buttons. Keep them quiet
@@ -2618,18 +2667,18 @@ body.theme-light :is(
 
 /* Keep current conversations distinct from hovered, unselected conversations. */
 .claudian-container .claudian-history-item:hover {
-  background: var(--eone-bg-hover);
+  background: var(--margin-bg-hover);
 }
 
 .claudian-container .claudian-history-item:is(.active, .open),
 .claudian-container .claudian-history-item:is(.active, .open):hover,
 .claudian-container .claudian-session-sidebar .claudian-history-item:is(.active, .open),
 .claudian-container .claudian-session-sidebar .claudian-history-item:is(.active, .open):hover {
-  background: var(--eone-bg-active);
+  background: var(--margin-bg-active);
 }
 
 .claudian-container .claudian-history-item-actions button.claudian-action-btn:hover {
-  background: var(--eone-icon-button-hover);
+  background: var(--margin-icon-button-hover);
 }
 
 .claudian-container .claudian-active-input-slot > .claudian-input-composer > .claudian-input-container {
@@ -2637,14 +2686,14 @@ body.theme-light :is(
 }
 
 .claudian-container .claudian-input-footer {
-  padding-bottom: var(--eone-claudian-bottom-gap);
+  padding-bottom: var(--margin-claudian-bottom-gap);
 }
 
 /* In current Claudian builds the view-level nav row and active composer are siblings.
    Give both containers the same inset instead of compensating individual buttons. */
 .claudian-container .claudian-view-input-nav-row {
   box-sizing: border-box;
-  padding-inline: var(--eone-claudian-edge-gap);
+  padding-inline: var(--margin-claudian-edge-gap);
 }
 
 .claudian-container .claudian-tab-badges {
@@ -2654,12 +2703,12 @@ body.theme-light :is(
 .claudian-container .claudian-input-nav-btn {
   color: var(--icon-color);
   background: transparent;
-  border-radius: var(--eone-hover-radius);
+  border-radius: var(--margin-hover-radius);
 }
 
 .claudian-container .claudian-input-nav-btn:hover {
   color: var(--icon-color-hover);
-  background: var(--eone-icon-button-hover);
+  background: var(--margin-icon-button-hover);
 }
 
 /* Claudian deliberately dims its five-button message navigator to 15%.
@@ -2682,13 +2731,13 @@ body.theme-light :is(
 
 .claudian-container .claudian-nav-btn:hover {
   color: var(--icon-color-hover);
-  background: var(--eone-icon-button-hover);
+  background: var(--margin-icon-button-hover);
 }
 
 .claudian-container .claudian-input-wrapper {
   min-height: 74px;
-  background: var(--eone-claudian-input-bg);
-  border-radius: 8px;
+  background: var(--margin-claudian-input-bg);
+  border-radius: var(--margin-hover-radius);
 }
 
 .claudian-container .claudian-input-wrapper textarea.claudian-input {
