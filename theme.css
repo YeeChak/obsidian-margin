@@ -207,6 +207,9 @@ body.eone-sidebar-comfortable {
   color-scheme: light;
   --eone-callout-bg-alpha: 0.045;
   --eone-callout-border-alpha: 0.16;
+  --eone-callout-emphasis-bg-alpha: 0.068;
+  --eone-callout-emphasis-bar-alpha: 0.62;
+  --eone-callout-quote-bg-alpha: 0.032;
   --eone-bg-primary: var(--eone-light-bg-warmth);
   --eone-bg-secondary: #f6f6f3;
   --eone-bg-elevated: #fffdf9;
@@ -255,19 +258,20 @@ body.eone-sidebar-comfortable {
   --background-modifier-border-focus: color-mix(in srgb, var(--interactive-accent) 62%, transparent);
   --background-modifier-cover: rgba(45, 42, 38, 0.3);
   --background-modifier-message: var(--eone-text-normal);
-  --callout-default: 92, 123, 140;
-  --callout-info: 92, 123, 140;
-  --callout-todo: 92, 123, 140;
-  --callout-summary: 92, 123, 140;
-  --callout-tip: 94, 132, 103;
-  --callout-success: 94, 132, 103;
-  --callout-warning: 184, 82, 69;
-  --callout-question: 154, 112, 62;
-  --callout-fail: 160, 83, 75;
-  --callout-error: 160, 83, 75;
-  --callout-bug: 160, 83, 75;
-  --callout-example: 126, 105, 137;
-  --callout-quote: 113, 107, 99;
+  --callout-default: rgb(84, 114, 146);
+  --callout-info: rgb(66, 116, 158);
+  --callout-todo: rgb(90, 108, 158);
+  --callout-summary: rgb(68, 126, 142);
+  --callout-tip: rgb(64, 130, 122);
+  --callout-important: rgb(42, 116, 124);
+  --callout-success: rgb(82, 130, 88);
+  --callout-question: rgb(154, 112, 54);
+  --callout-warning: rgb(176, 96, 48);
+  --callout-fail: rgb(168, 86, 78);
+  --callout-error: rgb(184, 68, 64);
+  --callout-bug: rgb(166, 74, 98);
+  --callout-example: rgb(124, 98, 146);
+  --callout-quote: rgb(110, 104, 96);
   /* GitHub Light syntax palette. */
   --code-normal: #24292e;
   --code-comment: #6a737d;
@@ -287,6 +291,9 @@ body.eone-sidebar-comfortable {
   color-scheme: dark;
   --eone-callout-bg-alpha: 0.08;
   --eone-callout-border-alpha: 0.24;
+  --eone-callout-emphasis-bg-alpha: 0.11;
+  --eone-callout-emphasis-bar-alpha: 0.72;
+  --eone-callout-quote-bg-alpha: 0.055;
   --eone-bg-primary: var(--eone-dark-bg-brightness);
   --eone-bg-secondary: #20201e;
   --eone-bg-elevated: #30302e;
@@ -332,19 +339,20 @@ body.eone-sidebar-comfortable {
   --background-modifier-border-focus: color-mix(in srgb, var(--interactive-accent) 66%, transparent);
   --background-modifier-cover: rgba(14, 13, 12, 0.55);
   --background-modifier-message: var(--eone-bg-elevated);
-  --callout-default: 134, 174, 196;
-  --callout-info: 134, 174, 196;
-  --callout-todo: 134, 174, 196;
-  --callout-summary: 134, 174, 196;
-  --callout-tip: 132, 181, 144;
-  --callout-success: 132, 181, 144;
-  --callout-warning: 224, 134, 120;
-  --callout-question: 208, 164, 108;
-  --callout-fail: 214, 130, 122;
-  --callout-error: 214, 130, 122;
-  --callout-bug: 214, 130, 122;
-  --callout-example: 178, 152, 192;
-  --callout-quote: 168, 161, 151;
+  --callout-default: rgb(138, 174, 206);
+  --callout-info: rgb(120, 178, 220);
+  --callout-todo: rgb(148, 168, 220);
+  --callout-summary: rgb(122, 184, 202);
+  --callout-tip: rgb(118, 188, 178);
+  --callout-important: rgb(92, 184, 194);
+  --callout-success: rgb(134, 186, 138);
+  --callout-question: rgb(212, 168, 104);
+  --callout-warning: rgb(226, 148, 96);
+  --callout-fail: rgb(218, 136, 128);
+  --callout-error: rgb(232, 122, 118);
+  --callout-bug: rgb(218, 128, 152);
+  --callout-example: rgb(178, 150, 202);
+  --callout-quote: rgb(168, 161, 151);
   /* GitHub Dark syntax palette. */
   --code-normal: #c9d1d9;
   --code-comment: #8b949e;
@@ -1217,11 +1225,35 @@ blockquote,
 
 .callout {
   --callout-color: var(--callout-default);
-  background: rgba(var(--callout-color), var(--eone-callout-bg-alpha));
-  border: 1px solid rgba(var(--callout-color), var(--eone-callout-border-alpha));
+  background: color-mix(in srgb, var(--callout-color) calc(var(--eone-callout-bg-alpha) * 100%), transparent);
+  border: 1px solid color-mix(in srgb, var(--callout-color) calc(var(--eone-callout-border-alpha) * 100%), transparent);
   border-radius: var(--radius-m);
   padding: 0;
   box-shadow: none;
+}
+
+/* Emphasize high-attention callouts (important, warning, danger/fail/bug)
+   with a restrained left accent bar and slightly stronger surface tint. */
+.callout:is(
+  [data-callout="important"],
+  [data-callout="warning"],
+  [data-callout="caution"],
+  [data-callout="attention"],
+  [data-callout="danger"],
+  [data-callout="error"],
+  [data-callout="fail"],
+  [data-callout="failure"],
+  [data-callout="missing"],
+  [data-callout="bug"]
+) {
+  background: color-mix(in srgb, var(--callout-color) calc(var(--eone-callout-emphasis-bg-alpha) * 100%), transparent);
+  border-inline-start: 3px solid color-mix(in srgb, var(--callout-color) calc(var(--eone-callout-emphasis-bar-alpha) * 100%), transparent);
+}
+
+/* Keep quote callouts quieter and harmonized with standard blockquotes. */
+.callout:is([data-callout="quote"], [data-callout="cite"]) {
+  background: color-mix(in srgb, var(--callout-color) calc(var(--eone-callout-quote-bg-alpha) * 100%), transparent);
+  border-inline-start: 3px solid var(--eone-quote-border);
 }
 
 /* Disable Obsidian's widget hover shadow and preserve vertical breathing room
@@ -1235,7 +1267,7 @@ blockquote,
 }
 
 .callout-title {
-  color: rgb(var(--callout-color));
+  color: var(--callout-color);
   background: transparent;
   padding: 0.37em 0.85em;
   font-weight: 700;
